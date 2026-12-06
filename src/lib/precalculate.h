@@ -299,8 +299,8 @@ public:
         VINA_FOR(t1, m_data.dim())
         VINA_RANGE(t2, t1, m_data.dim())
         m_data(t1, t2).widen(rs, left, right);
+        build_flat();
     };
-    build_flat();
 
 private:
     flv calculate_rs() const
