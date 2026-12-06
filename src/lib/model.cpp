@@ -799,7 +799,7 @@ fl eval_interacting_pairs_deriv(const precalculate_byatom& p, fl v, const intera
 		vec r = coords[ip.b] - coords[ip.a]; // a -> b
 		fl r2 = sqr(r);
 		if(r2 < cutoff_sqr) {
-			pr tmp = p.eval_deriv(ip.a, ip.b, r2);
+			pr tmp = p.eval_deriv_fast(ip.a, ip.b, r2);
 			vec force; force = tmp.second * r;
 			curl(tmp.first, force, v);
 			e += tmp.first;
